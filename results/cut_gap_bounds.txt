@@ -1,0 +1,9 @@
+(4, 1): 2,047 shores, 8 matching supports, minimum scaled slack 0, cut cost 5, avoiding deficit 5
+(5, 1): 8,191 shores, 10 matching supports, minimum scaled slack 0, cut cost 7, avoiding deficit 6
+(5, 2): 8,191 shores, 17 matching supports, minimum scaled slack 0, cut cost 7, avoiding deficit 7
+(6, 2): 32,767 shores, 20 matching supports, minimum scaled slack 0, cut cost 9, avoiding deficit 8
+(7, 2): 131,071 shores, 23 matching supports, minimum scaled slack 0, cut cost 10, avoiding deficit 9
+(7, 4): 131,071 shores, 47 matching supports, minimum scaled slack 0, cut cost 11, avoiding deficit 11
+(8, 2): 524,287 shores, 26 matching supports, minimum scaled slack 0, cut cost 12, avoiding deficit 10
+(8, 5): 524,287 shores, 68 matching supports, minimum scaled slack 0, cut cost 13, avoiding deficit 13
+(9, 2): 2,097,151 shores, 29 matching supports, minimum scaled slack 0, cut cost 13, avoiding deficit 11
