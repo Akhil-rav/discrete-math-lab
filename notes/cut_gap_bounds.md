@@ -10,6 +10,10 @@ often this saving can accumulate.
 the finite checkers with Akhil Ravuri's research direction. The proofs below
 are hand arguments awaiting independent review. No priority claim is made.
 
+The [dense-core construction](dense_gap.md) improves the limiting
+ratio to 4/3. See also [upper estimates](cut_gap_upper_bounds.md)
+for arbitrary regular bipartite hosts.
+
 ## Parameters and result
 
 Count parallel edges separately. For an arbitrary edge coloring its deficit
