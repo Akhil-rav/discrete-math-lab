@@ -7,7 +7,7 @@ where a natural boundary needs four. A second, cheaper cover limits how
 often this saving can accumulate.
 
 **Working result for review.** Codex developed the arguments and generated
-the finite checker with Akhil Ravuri's research direction. The proofs below
+the finite checkers with Akhil Ravuri's research direction. The proofs below
 are hand arguments awaiting independent review. No priority claim is made.
 
 ## Parameters and result
@@ -29,19 +29,20 @@ There is a connected simple regular bipartite graph of degree $k$ with
 $k^2+k+1+t(k-1)$ vertices per part satisfying
 
 $$
-\tau\le k+r,\qquad \gamma=\delta=k+r+s.
+\tau=k+r,\qquad \gamma=\delta=k+r+s.
 $$
 
-**Exact regime.** If $k\ge 2r+3$ and $k(k-1)>\binom{k+r}{2}$, then
-$\tau=k+r$ and the gap is exactly $s$. In particular $k\ge3r+2$ gives
-an exact gap of $r$. At degree eight the example on 73 vertices per side
-has parameters $(10,12,12)$. The last two sections prove the coloring
-lower bound separately.
+Thus the gap is exactly $s$ throughout the construction. In particular
+$k\ge3r+2$ gives gap $r$. At degree eight, $r=2$ and $t=0$ give
+$(10,12,12)$ on 73 vertices per side. At the other endpoint $k=r+3$
+the two parameters agree at $2k-3$.
 
-For fixed $k\ge5$ the largest guaranteed saving $s$ from these displayed
+For fixed $k\ge5$ the largest saving $s$ from these displayed
 certificates is $\lfloor(k-2)/3\rfloor$. Indeed $s\le r$ and
 $2s+2\le k-r$, with the bound attained by choosing $r=\lfloor(k-2)/3\rfloor$.
-This optimizes the certificate within this construction only. Along
+The same choice maximizes the ratio: up to this point $r/(k+r)$
+increases, then $s$ cannot increase while $k+r$ increases. These
+optima concern this family only. Along
 $k=3r+2$ the ratio is $(5r+2)/(4r+2)$, tending to $5/4$.
 
 ## Construction and upper bounds
@@ -206,107 +207,167 @@ $k+2+(k+1)(k-1)=k^2+k+1$. Expanding one vertex in a simple graph preserves
 simplicity and the preceding bounds, proving the stated order for all
 further iterations.
 
-## Why a cheaper coloring cannot work on the base when $k\ge 2r+3$
+## Exact deficit on the base
 
-Suppose an avoiding coloring has deficit at most $D=k+r-1$. Call all
-edges except internal gadget copies external. Let $e$ be the deficit
-restricted to external edges. When edges are added in any order, the
-increment in deficit counts how many have a color already seen.
+Set $D=k+r-1\le 2k-4$. Suppose a coloring of deficit at most $D$
+avoids rainbow perfect matchings. Call the edges outside the internal
+parallel bundles external, and write $e$ for their deficit. In any order
+of exposure a repeat costs one unit. A color absent from the entire
+external graph is called fresh.
 
-Consider triples activating just one gadget. For an ordinary gadget
-take its ports and any copy of the complementary core edge. For a
-special one take $xw,zu,yv$ or $xw,zv,yu$, again with any core copy.
-Each triple needs just one internal edge in every other gadget.
+An external pattern is the external part of a perfect matching. A gadget
+is active if both its vertices are matched externally. To complete a
+rainbow pattern we need distinct colors outside the pattern, one from
+each inactive bundle. We first show that **no external pattern is
+rainbow**. This is stronger than ruling out rainbow completions.
 
-**No such triple can be rainbow.** Otherwise Hall's theorem on unused
-colors gives a set of $m\ge1$ other bundles offering at most $m-1$
-different colors outside the triple. Adding those bundles after all
-external edges costs at least $m(k-2)-(m-1)$ in deficit. For $m\ge2$
-this exceeds $D$ since $k>r+4$ when $r\ge2$. At $r=1$ there is only one
-special bundle, so the bound improves by at least one for $m\ge2$,
-also excluding $k=5$.
+### Two nearly exhausted bundles
 
-Thus one bundle has its entire palette in the triple. All rainbow triples
-must obstruct on the same bundle, since two such bundles would add at
-least $2(k-2)>D$ after the external edges. Consequently $e\le r+1$,
-and every rainbow triple contains one fixed color from that bundle.
-Use the $k-r$ edge-disjoint ordinary triples allocated in the weighted
-proof. Each nonrainbow triple costs at least one repeat internally,
-and among the rainbow triples all but the first repeat the fixed color.
-Hence $e\ge k-r-1>r+1$, a contradiction.
+Suppose two bundles together have at most one fresh color. Their
+combined incremental deficit after the external edges is at least
+$2(k-2)-1$, leaving $e\le1$. Both cannot be ordinary, since that
+would cost at least $2(k-1)-1>D$.
 
-Now expose the core copies first. Each ordinary port pair adds at least
-one repeat, since two fresh distinct colors would give a rainbow triple.
-Each special group $xw,zu,zv$ adds at least two repeats unless **all**
-core copies have one common color. Indeed, if two new distinct colors
-occur and $xw$ has a new color, a differently colored new exit gives a
-rainbow triple. Otherwise both exits have new distinct colors, forcing
-every complementary core copy to match $xw$. In that exceptional core
-case each special group still costs at least one, and the core already
-costs $k-r-1\ge r$. In both cases the deficit is at least $k+r$.
+* If $e=0$, activate both. For two specials use $xw_1,z_1u,yw_2,z_2v$.
+  For an ordinary aimed at $d$ and a special use $xR,Ld,yw,zd'$,
+  where $d'$ is the other target. External colors are all distinct.
+  The remaining bundles together add at most one repeat after these
+  two and all external edges. Each has at least two copies, so each
+  supplies a new color in turn. This gives a rainbow matching.
+* If $e=1$, equality in the budget forces two specials with exactly
+  one fresh color between them, and all remaining copies introduce
+  distinct new colors. Leave a bundle containing the fresh color
+  inactive and activate the other one alone. The two choices
+  $xw,zu,yv$ and $xw,zv,yu$ (one fixed core copy each) share only
+  $xw$. The unique external repeated pair cannot spoil both. Complete
+  a rainbow choice with the fresh color and new colors elsewhere.
 
-## Why expansion preserves this coloring lower bound
+Thus **every two bundles together have at least two fresh colors**.
 
-Suppose the old graph has $\tau\ge k+r$, under both exact-regime hypotheses, and expand
-one or more vertices as above. Assume an avoiding coloring with deficit
-at most $D=k+r-1$. Here external means all old edges, including edges
-between blocks. Write $e$ for their deficit and $B$ for the additional
-deficit from all new edges. Put $n=k-1$.
+### A single exhausted bundle
 
-There is a rainbow external perfect matching on the old graph. If
-$B<n$, discard all internal edges of external colors and keep just one
-internal copy of each other color globally. This removes $B$ edges.
-Each residual complete block before deletions has $n$ edge-disjoint
-perfect matchings (cyclic shifts), so every block can still be
-completed, a contradiction. Thus $e\le D-n=r$.
+Suppose at least one rainbow pattern exists. Since it cannot be completed, Hall's theorem gives, for each such pattern, $m$ inactive bundles
+with at most $m-1$ colors outside the pattern. For $m\ge3$ this costs
+at least $m(k-2)-(m-1)>2k-4$ for $k\ge5$. At $k=4$ only one special
+exists, so three bundles already have at least eight copies and cost
+at least six. The bound increases with $m$. The preceding argument
+excludes $m=2$.
 
-Factor the old graph into $k$ perfect matchings, repeatedly applying
-Hall's theorem (regularity gives the neighborhood inequality by counting
-edges). Let $f$ factors be nonrainbow. Then $f\le e$, by counting
-repeats within disjoint factors. For each rainbow factor independently
-complete each block by a uniform random bijection on the remaining
-$n$ ports and $n$ inner vertices.
+Thus some inactive bundle has every color in the pattern. It must be
+the same bundle for every rainbow pattern, since two such bundles would
+have no fresh color. Fix one of its colors. Every rainbow pattern uses
+it, and the bundle costs at least $k-2$ after the external edges, so
+$e\le D-(k-2)\le k-2$.
 
-For a color with $a$ external and $b$ internal edges, put
-$l=b$ if $a>0$, and $l=b-1$ otherwise. Thus $\sum l=B$.
-Sum expected equal-color pairs over all rainbow factors.
+Factor the base into $k$ perfect matchings. This is possible by repeated
+Hall applications, since a positive regular bipartite multigraph satisfies
+the neighborhood inequality by counting degrees with multiplicities.
+The external patterns partition the external edges. Each nonrainbow one
+costs at least one repeat within its own edges. Among the rainbow ones
+all but the first repeat the fixed color across patterns. Even if none
+is rainbow, this gives $e\ge k-1$, a contradiction.
 
-* Two internal edges in distinct blocks contribute at most
-  $(k-2)/n^2$ if their ports are unavailable in different factors,
-  and at most $(k-1)/n^2=1/n$ even if those factors coincide.
-  In one block incident edges cannot co-occur. Two independent edges
-  have two distinct unavailable factors and contribute at most
-  $(k-2)/(n(n-1))=1/n$.
-* For $a>0$ let $p$ be the number of rainbow factors containing this
-  color. Each such factor contributes at most $b/n$ external-internal
-  pairs in expectation. Moreover $p\le1+e-f$. Indeed the sum, over
-  external colors, of the number of factors using each color minus one
-  per color equals $e$ minus the total within-factor repeats, at most
-  $e-f$.
+### Counting the external repeats
 
-Thus after multiplying by $n$, each color costs at most
-$\binom{l+1}{2}+(e-f)l$ in expected pairs, including when $a=0$.
-If every completion fails, each rainbow factor contributes at least
-one pair. Summing, using $B\le D-e$, gives
+Expose the core copies first. Each ordinary port pair costs at least one
+repeat, or those two new distinct colors and a complementary core copy
+form a rainbow pattern. Next expose the groups $xw,zu,zv$ in succession,
+leaving all $yw$ edges to the end. A group adding two or more new colors
+must have an old color on $xw$, since otherwise some differently colored
+new exit and a complementary core copy give a rainbow pattern.
+Both exits then have distinct new colors. To prevent a rainbow pattern
+every copy of both core types must have the color of $xw$.
+
+Call such a group cheap. Without cheap groups the deficit is at least
+$(k-r)+2r=k+r$. Otherwise write $a$ for the common core color and
+$m$ for the number of cheap groups. Their exit colors are all distinct
+across these groups and differ from $a$. For any two cheap groups $i,j$,
+activate them using $xw_i,yw_j$ and opposite exits. The two ways to
+assign the exits use disjoint pairs of exit colors. Unless $yw_j$ has
+color $a$, at least one assignment is rainbow. Thus if $m\ge2$, all
+$m$ deferred cheap edges repeat $a$. If $m=1$, the core alone already
+contributes $k-r-1\ge2$ repeats. Either way we recover the $m$ units
+saved by cheap groups. This proves $\tau=k+r$ on the base.
+
+## A one-vertex expansion lemma
+
+For any regular bipartite multigraph of degree $k\ge4$, expansion at
+one vertex preserves $\tau$ whenever $\tau\le 2k-3$. More precisely,
+writing $F'$ for the expansion of $F$,
 
 $$
-n(k-f)\le \binom{B+1}{2}+(e-f)B\le \binom{D-f+1}{2}.
+\min(\tau(F),2k-3)\le\tau(F')\le\tau(F).
 $$
 
-But the left side minus the last expression increases weakly as $f$
-runs from zero to $r$, with successive difference $D-f-n=r-f$.
-At zero the difference is $k(k-1)-\binom{k+r}{2}$, increasing in $k$
-for $k\ge 2r+3$ and equal to $r^2+3r+1$ at $k=3r+2$. It is positive by hypothesis. This contradiction
-proves the lower bound through every expansion. For instance, the criterion also applies at
-$(k,r)=(7,2)$, where the second cover is cheaper and the triple is
-$(9,10,10)$.
+The upper bound uses fresh internal colors. Suppose an avoiding coloring
+has deficit less than $\tau(F)$ and at most $2k-4=2n-2$, where $n=k-1$.
+Here external means the old edges. Write $e$ for their deficit and $B$
+for the incremental internal deficit. There is a rainbow old matching.
+Discard all internal copies of external colors and retain one edge of
+each other internal color. This deletes $B$ edges. If $B<n$, the residual
+square after choosing the external port still has a perfect matching:
+the full square has $n$ disjoint cyclic matchings. Thus $B\ge n$ and
+$e\le n-2$.
+
+**Square observation.** In a complete $n$ by $n$ block with some colors
+forbidden, delete forbidden edges and retain one edge per allowed color.
+If this deletes at most $2n-3$ edges and no rainbow allowed matching
+exists, an entire star is forbidden. Indeed every keeper choice has
+a Hall obstruction requiring a deleted rectangle of dimensions
+$a$ by $n-a+1$. For $2\le a\le n-1$ that costs at least $2n-2$.
+Hence exactly one vertex is isolated, since two stars use at least
+$2n-1$ edges. A change of one keeper cannot change the isolated vertex:
+the union of the two deletion sets has size at most $2n-2$. All choices
+are connected by single changes. Every allowed edge can be kept, so
+the fixed isolated star is entirely forbidden.
+
+Factor $F$ as before. At least $k-e$ factors are rainbow externally.
+Each leaves an $n$ by $n$ square in which its external colors are
+forbidden. Keeping one edge of each allowed color there deletes at
+most $B$ edges, by restricting the global deletions and restoring
+representatives as needed.
+
+* If $e>0$, then $B\le2n-3$. Every rainbow factor forces a forbidden
+  star of size $n$. All these stars consist of internal edges of external
+  colors, numbering at most $B<2n$ in total. All forced stars have the same center,
+  since distinct centers require at least $2n-1>B$ edges. Fix any
+  internal edge at that center in the full block. It is present in all
+  but one factor's square, since its port is used externally just once.
+  If $f$ factors are nonrainbow, the edge's color occurs externally
+  in at least $k-f-1$ rainbow factors. Counting repeats inside the
+  nonrainbow factors and across the rainbow ones yields
+  $e\ge f+(k-f-2)=k-2>n-2$.
+* If $e=0$ and an internal edge has an external color, that color occurs
+  in just one old factor. For every other factor at most $B-1$ deletions
+  suffice in its square: that edge either disappears with the omitted
+  port or its color can keep one representative. Thus at least two
+  factors force forbidden stars. They are edge-disjoint because their
+  external palettes are disjoint, contradicting $B<2n$.
+* If $e=0$ and no colors are shared, work in the full $n$ by $n+1$
+  block. After keeping one edge per color, a failure to saturate the
+  $n$ inner vertices requires a deleted rectangle $a$ by $n+2-a$.
+  For $2\le a\le n$ this costs at least $2n>B$. A single isolated
+  inner vertex cannot persist under every keeper choice: changing one
+  representative to touch it cannot isolate another inner vertex,
+  since two full rows require $2(n+1)>B+1$ deletions. A saturating
+  matching leaves one port free, and the old factor using it completes
+  the rainbow matching.
+
+This proves the lemma. Expanding several vertices in sequence produces
+the same graph as simultaneous expansion with the same port assignments.
+Since $k+r\le2k-3$, every expansion preserves the base value, including
+the $t$ subsequent expansions.
 
 ## Reproduction and scope
+
+The [coloring audit](../results/cut_gap_coloring_audit.md) describes
+separate searches over color partitions and block deletions, including
+the boundary case $k=r+3$.
 
 Run `python -B experiments/cut_gap_bounds.py` from the repository root.
 The [recorded cases](../results/cut_gap_bounds.txt) check the base graph
 only. Parallel-copy choices are interchangeable for the displayed covers
 and coloring. The weighted test keeps the copies distinct and scans every
-shore up to complementation. These tests do not optimize over colorings
+shore up to complementation. These nine runs do not optimize over colorings
 or verify the expansion proof. The exact lower bound above depends on
 the two hand arguments, not on these finite checks.
