@@ -10,6 +10,8 @@ often this saving can accumulate.
 the finite checkers with Akhil Ravuri's research direction. The proofs below
 are hand arguments awaiting independent review. No priority claim is made.
 
+The [uniform bound](uniform_bound.md) gives a working proof that the
+unrestricted ratio is strictly below 8/5 for each host.
 The [branching construction](branching_gap.md) gives ratios approaching
 3/2, exceeding 4/3 already at degree nine. See the
 [proof review](../results/ratio_proof_review.md) of the earlier estimates.

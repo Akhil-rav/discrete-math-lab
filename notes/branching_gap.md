@@ -131,8 +131,8 @@ two per selected link between pairs. The link graph is a forest, so
 the size is at least $ks+2f-2(s+f-1)=(k-2)s+2$. Two splits are
 impossible within budget. With one split, its module (or ordinary
 pair) supplies at least $k$ crossings by the same forest count, against
-weight at most five. Every other witness gains a single hit from the
-split. Its own path had an even hit count because both ends are outside,
+weight at most five. Every witness from a different module or ordinary pair gains a
+single hit from the split. Its own path had an even hit count because both ends are outside,
 so coverage does not change. This proves the strict bound.
 
 **One core vertex.** Start from the singleton boundary of size $k$.
