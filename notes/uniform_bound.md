@@ -21,7 +21,7 @@ The idea is to contract a nearly perfect matching whose colors occur
 nowhere else. Any perfect matching must then follow a directed path
 between the two free vertices. We pay for cuts around sets that every
 such path must visit. A final counting refinement rules out ratios
-above $3/2$ through degree 17.
+above $3/2$ through degree 17. The [switching argument](representative_switches.md) extends this to degree 20.
 
 ## A matching using only singleton colors
 
@@ -216,7 +216,7 @@ $$
 s\ge5,\qquad 3s+2<k<5s-6.
 $$
 
-The first possible parameters by these inequalities are $s=5,k=18$,
+Before applying the [switching argument](representative_switches.md), the first possible parameters by these inequalities are $s=5,k=18$,
 where exceeding $3/2$ requires $D=23$ and $\gamma=35$.
 For every choice of the singleton matching and representatives it
 would require $m\ge h+2$. Establishing $m\le h+1$ for some choice
