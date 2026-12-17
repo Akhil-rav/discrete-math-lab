@@ -10,6 +10,9 @@ often this saving can accumulate.
 the finite checkers with Akhil Ravuri's research direction. The proofs below
 are hand arguments awaiting independent review. No priority claim is made.
 
+The [branching construction](branching_gap.md) gives ratios approaching
+3/2, exceeding 4/3 already at degree nine. See the
+[proof review](../results/ratio_proof_review.md) of the earlier estimates.
 The [dense-core construction](dense_gap.md) improves the limiting
 ratio to 4/3. See also [upper estimates](cut_gap_upper_bounds.md)
 for arbitrary regular bipartite hosts.
