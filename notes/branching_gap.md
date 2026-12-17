@@ -1,5 +1,7 @@
 # A branching construction with ratios tending to 3/2
 
+See [the two-cover proof](two_covers.md) for the sharp $3/2$ supremum of $\gamma/\tau$ and the resolution of the degree-21 cases.
+
 Working proof for review. Codex developed this argument and checker in
 response to Akhil Ravuri's question about a possible 4/3 ceiling. This
 is a paper proof, without formal verification or a priority claim.

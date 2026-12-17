@@ -1,5 +1,7 @@
 # A uniform bound via singleton matchings and directed paths
 
+See [the two-cover proof](two_covers.md) for the sharp $3/2$ supremum of $\gamma/\tau$ and the resolution of the degree-21 cases.
+
 Working proof developed by Codex for review. Use [the parameter definitions](cut_gap_bounds.md).
 The host is a finite loopless $k$-regular bipartite multigraph, $k\ge1$,
 with $n\ge2$ vertices per part. No connectivity or simplicity assumption

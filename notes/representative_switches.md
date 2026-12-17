@@ -1,5 +1,7 @@
 # Changing representatives in the directed separator
 
+See [the two-cover proof](two_covers.md) for the sharp $3/2$ supremum of $\gamma/\tau$ and the resolution of the degree-21 cases.
+
 Codex working proof for review. Throughout, use the hypotheses and notation
 of [the singleton matching and separator proof](uniform_bound.md). In
 particular $k\ge3$, $s=\tau-k$, $2s\le k-2$. The bounds concern $\gamma$,
@@ -119,7 +121,7 @@ since the claimed correction is at most $s$ for $s\ge5$.
 For a ratio above $3/2$ we need $k>3s+2$ from $\gamma\le2k-1$.
 This puts us in the singleton range. The earlier bound excludes $s\le4$.
 For $s\ge5$ we now need $k<5s-8$, so $s\ge6$ and $k\ge21$.
-At degree 21 the only remaining numerical possibility is
+At degree 21 the only numerical possibility left by this estimate is
 $(\tau,\gamma)=(27,41)$. No existence claim is intended.
 
 ## Checks

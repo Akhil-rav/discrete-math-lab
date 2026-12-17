@@ -1,5 +1,7 @@
 # How much can a cut restriction cost for rainbow perfect matchings?
 
+See [the two-cover proof](two_covers.md) for the sharp $3/2$ supremum of $\gamma/\tau$ and the resolution of the degree-21 cases.
+
 A color class can force a collision in a perfect matching by containing
 two of its edges. What changes if we insist that each such class be the
 boundary of a vertex set? The construction below uses triples of edges
