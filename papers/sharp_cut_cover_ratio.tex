@@ -1,0 +1,463 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.88in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Akhil Ravuri},pdftitle={The cost of cut covers for rainbow perfect matchings}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\into}{\operatorname{in}}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\title{\Large\bfseries The cost of cut covers for rainbow perfect matchings}
+\author{Akhil Ravuri}
+\date{\small Working draft for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much does it cost to prevent rainbow perfect matchings if repetitions
+must come from monochromatic cuts? In a regular bipartite multigraph,
+pairwise edge-disjoint cuts suffice at less than $3/2$ times the minimum
+unrestricted color deficit. The constant is sharp even for connected simple
+graphs and even if the competing cuts may overlap. The upper bound uses
+two ways of grouping the vertices of a directed graph. Their costs depend
+in opposite ways on how many groups are reached from a particular set.
+\end{abstract}
+
+\section{Two ways to force a repetition}
+Let $G$ be a finite loopless $k$-regular bipartite multigraph with $k\ge1$
+and $n\ge2$ vertices in each part. Count parallel edges separately.
+A perfect matching is rainbow if its edges have distinct colors. Minimize
+$|E(G)|$ minus the number of colors used over all edge colorings with
+no rainbow perfect matching. Write $\tau$ for this minimum.
+
+For a simple host the rainbow number of Li and Xu~\cite{li} is the
+least number of colors forcing a rainbow copy. Thus
+$\tau=|E(G)|+1-\mathrm{rb}(G,nK_2)$, since merging colors preserves
+avoidance. Their large-order formula for matchings of size $m$ assumes
+$n>3(m-1)$, which excludes $m=n$ here.
+
+A cut is a nonempty full boundary $\partial S$ of a vertex set.
+It covers a matching if at least two matching edges cross it. Minimize
+$\sum_C(|C|-1)$ over finite cut families covering every perfect matching,
+writing $\gamma$ for the minimum and $\delta$ for the minimum with pairwise
+edge-disjoint cuts. Making each cut monochromatic costs at most $|C|-1$
+color identifications, even with overlaps. Thus $\tau\le\gamma\le\delta$.
+
+\begin{theorem}\label{main}
+For every such host,
+\[
+ \delta\le\min\{2k-1,3\tau-2k\},\qquad 2\delta\le3\tau-1.
+\]
+Both $\gamma/\tau$ and $\delta/\tau$ have supremum $3/2$, even restricted
+to connected simple hosts with varying degree.
+\end{theorem}
+
+A shore of two left vertices gives $2k-1$. Degree counting gives Hall's
+condition, so repeated removal of perfect matchings factors the graph into
+$k$ of them. Each factor costs at least one repeat. Put $s=\tau-k\ge0$.
+We need only show $\delta\le k+3s$ when $3s<k-1$.
+
+\newpage
+\section{Finding a path in each matching}
+For $k=2$ we only need the case $s=0$. On a cycle of length at least four
+choose two edges from each alternating matching. Each pair is a cut
+(take the intervening vertex interval), so these two disjoint cuts suffice.
+If all components are digons, keeping one edge of each color deletes just
+two edges. The kept edges give a rainbow perfect matching unless both
+deletions are on one digon. In that case swap one deleted edge for the
+retained edge of its color elsewhere. Every digon now retains an edge,
+again impossible. Degree one already follows from the two-vertex bound.
+
+Fix an optimal avoiding coloring. Call an edge single if its color occurs
+only once in the graph.
+\begin{lemma}\label{single}
+If $k\ge3$ and $2s\le k-2$, the single edges have a matching of size $n-1$.
+\end{lemma}
+\begin{proof}
+Let $b$ be the sum of $|A|-2$ over nonsingleton color classes $A$.
+There are $N=2(k+s)-b<3k$ nonsingle edges. A maximum matching of
+single edges cannot be perfect. If it leaves at least two vertices free
+on each side, it leaves exactly two. Indeed a deficiency of $d$ gives,
+by Hall's theorem with $d-1$ universal dummy right vertices, a left set
+with at least $d$ fewer single neighbors than vertices. At least $kd$
+edges from it go outside those neighbors.
+
+Orient unmatched single edges to the right and matched edges to the left.
+Let $P$ be the vertices reachable from the two free left vertices and
+$Q$ those that can reach the two free right vertices. They are disjoint
+by maximality and each contains whole matched pairs besides its free
+vertices. Edges from left vertices of $P$ to the outside are nonsingle,
+as are edges into right vertices of $Q$ from outside $Q$. Each list has
+at least $2k$ edges by degree counting. Their intersection consists of
+at least $4k-N$ links from $P$ to $Q$.
+
+Any left vertex of $P$ can be left free by flipping an alternating path.
+Call two compatible if a matching of single edges within $P$ leaves exactly
+those two free. Incompatibility, including equality, is an equivalence
+relation. If $u,w$ can be free together, compare that matching to one
+leaving a third vertex $v$ free. The symmetric difference path from $v$
+ends at $u$ or $w$ since every right vertex is saturated. Flipping leaves
+$v$ free with the other vertex. This gives transitivity. Apply the same
+argument on the right of $Q$. Links differing in both endpoint classes
+must have the same color, since the two local matchings and the fixed
+matching outside $P\cup Q$ complete them using only single edges.
+
+At least $3k-N\ge b+2$ factors have exactly two nonsingle edges. Both
+are links, since a matching has two more forward than reverse crossings
+at each of the two shores in the indicated directions. There are no
+reverse hits, so the endpoints are compatible on each side. These factors
+cannot all repeat one color, which would contribute at least $2(b+2)-2>b$
+to $b$. Label one pair $(1,1),(2,2)$. A differently colored pair must
+then occupy $(1,2),(2,1)$ to agree with each first link in a coordinate.
+No position agrees with all four, so no third color occurs. This gives
+at most $4+b$ links, contradicting $4k-N\ge k+2+b$.
+\end{proof}
+
+\newpage
+\section{Disjoint shores and the first cover}
+Assume henceforth in the upper proof that $k\ge3$ and $3s<k-1$.
+Contract the matching in Lemma~\ref{single}, directing every other edge
+from left to right and discarding loops. The free vertices are a source
+$x$ and sink $y$ of degree $k$. Each internal node has equal incoming
+and outgoing degrees. A rainbow $x$--$y$ path would augment the contracted
+matching to a rainbow perfect matching. Conversely, every perfect matching
+contains such a directed path without the rainbow requirement. Starting
+at $x$, each entered pair must also be left, and the unique incoming
+matching edge prevents revisits.
+
+\begin{lemma}\label{merge}
+Suppose disjoint nonempty sets of internal nodes, all reachable from
+$x$ in the directed graph, meet every $x$--$y$ path in their union.
+Then $\delta\le\sum_S(2\into(S)-1)$, where $\into(S)$ counts entering arcs.
+\end{lemma}
+\begin{proof}
+Each set represents whole pairs, so its boundary has size $2\into(S)$,
+positive by reachability. A path visiting the set must enter and leave.
+Whenever two sets have $j\ge1$ edges between them, replace them by
+their union. Its cost is the sum of their costs minus $2j-1$.
+The union of all sets stays fixed, so every matching path still visits
+a set. At termination no edge joins different sets, exactly what is
+needed for disjoint boundaries.
+\end{proof}
+
+Let $R$ be the vertices reachable from $x$ by rainbow paths, including
+$x$ but excluding $y$. Write $q$ for its exits, counted as arcs.
+There are $q-k$ entries by balance. Every exit color appears inside $R$,
+or a path to its tail could extend. Keep one arc per internal color to
+form $H$, deleting $h$ internal arcs. Exposing internal arcs before exits
+gives $q+h\le k+s$. Let $U$ be the nodes in $R$ unreachable from $x$
+in $H$. All reachability below starts at $x$ unless specified.
+
+For each exit with reachable tail in $H$, every retained path to that
+tail uses its color representative. For each such arc $e$ take the set
+of reachable nodes requiring $e$ on every retained path. These sets are
+nested or disjoint. If two arcs are required at one node, order them on
+a simple path there. Every path to the later arc's tail requires the
+earlier arc, by appending the suffix and erasing cycles. Thus requiring
+the later arc implies requiring the earlier. The only possible retained
+entry to a required set from reachable nodes is its defining arc, since
+any other entry could extend a path avoiding it.
+
+Keep distinct maximal sets. Trim each to nodes that can reach an exit
+tail within it by retained arcs, allowing length zero. No removed node
+can send a retained arc into the trimmed set. Each resulting group has
+exactly one retained entry from reachable nodes, since it still contains
+a reachable exit tail and excludes $x$. Write $t$ for the group count
+and $a=q-t$. At most $a$ groups contain tails of multiple exits.
+Even exits at the same tail count separately.
+
+\newpage
+Call a group touched if it receives an arc from $U$ in the full graph.
+Let $m$ be their number. Every matching path leaves $R$, so it suffices
+to cover the exit tails. When $U$ is empty the groups suffice, with total
+incoming count at most $t+h+q-k$. Lemma~\ref{merge} gives cost at most
+$t+2(h+q-k)\le k+3s$.
+
+Otherwise combine $U$ and all touched groups into $M$, leaving the other
+groups alone. The same incoming bound applies. Retained entries from
+reachable vertices cost at most one per group, none enter $U$, and
+contacts from $U$ are now internal. Deleted arcs and entries from outside
+$R$ cost at most $h+q-k$ more. With $t-m+1$ sets the cost is at most
+\begin{equation}\label{first}
+ 2(t+h+q-k)-(t-m+1)\le k+3s+m-a-h-1.
+\end{equation}
+
+\section{A second cover when many groups are touched}
+Combining groups saves crossings but loses the discount of one per cut.
+To offset that loss, enlarge $M$ until many of its entries disappear.
+
+Call an arc inside $R$ fixed if its color occurs only once inside $R$,
+and variable otherwise. At most $2h$ arcs are variable, since a class
+of size $p\ge2$ costs $p-1$ deletions. Let $P$ now denote nodes reachable
+by fixed arcs avoiding $M$. Begin with $R\setminus P$ and absorb every
+untouched group intersecting it, in full. Write $W$ for the resulting set
+and $\ell$ for the number of additionally absorbed groups. Use $W$ and
+the $t-m-\ell$ surviving groups.
+
+\begin{lemma}\label{charge}
+The fixed entries from outside $W$ into touched groups with just one
+exit can be assigned distinct variable arcs inside $W$ with heads in $M$.
+\end{lemma}
+\begin{proof}
+Let $f$ be such an entry and $i$ the group's exit. Its representative
+is $f$. Indeed the exit generating the maximal set survives trimming,
+so it must be $i$. On a simple retained path to its tail, the representative
+enters the maximal set. Its tail does not require it, but every node
+of the suffix from its head does, by concatenation. That suffix survives
+trimming. Uniqueness of the retained entry proves the assertion.
+
+Take a rainbow path to the start of a contact from $U$, then the contact
+and a retained path inside the group to the exit tail. The walk has a
+last variable arc $d$, since fixed arcs alone cannot reach $U$.
+Its head lies in $M$ and the fixed suffix avoids $f$. Indeed any part
+of this suffix before the contact stays in $U$ by unreachability,
+the contact starts in $U$, and the remainder stays inside the group.
+
+Every rainbow path in $R$ to the head of $d$ must use $f$. Otherwise
+append the fixed suffix. Any color repeated across the join repeats
+the identical arc, so cycle erasure gives a rainbow path avoiding $f$
+to the exit tail. It could cross $i$, a contradiction. The tail of $d$
+cannot lie in $P$, since a fixed path there avoiding $M$ followed by $d$
+would avoid $f$. Thus $d$ lies inside $W$.
+
+If two entries charge the same $d$, a rainbow path to its head uses
+both. Replace the prefix before the later entry by a fixed path in $P$
+to its tail. This avoids the earlier entry, whose head lies in $M$.
+Repeated colors across the join repeat the same arc, so cycle erasure
+yields a rainbow path, contradicting necessity.
+\end{proof}
+
+\newpage
+\paragraph{Paying for the second cover.}
+There are at most $q-k$ external entries. Within $R$, count fixed
+entries to surviving groups at most once per group. Fixed entries to
+$W$ start in $P$, so must end in $M$ or an additionally absorbed group.
+None enter $U$ directly. At most $a$ enter touched groups with multiple
+exits. By Lemma~\ref{charge}, the remaining touched groups' fixed entries
+and \emph{all} variable entries together use at most $2h$ slots.
+
+The $\ell$ additionally absorbed groups cost no extra slots. Each has at
+most one fixed entry from outside $W$. If present, its head belongs to
+$P$, by extending the fixed path. Inside this group a retained path goes
+from that head to a node outside $P$: take the last entry on a retained
+path to such a node, necessarily the unique entry. Since the group avoids
+$M$, the segment must use a variable arc. This arc lies inside $W$ and
+its head is outside $M$, so its slot is unused. Different groups give
+different slots. Thus total incoming count is at most
+$q-k+(t-m-\ell)+a+2h$. By Lemma~\ref{merge} the cost is at most
+\begin{equation}\label{second}
+ 2(q-k+t-m-\ell+a+2h)-(t-m-\ell+1)
+ \le k+3s+h+a-m-\ell-1.
+\end{equation}
+The average of \eqref{first} and \eqref{second} is at most $k+3s-1-\ell/2$.
+Taking the cheaper cover finishes the upper bound. In particular
+\[
+ 2\delta-3\tau\le\min\{k-2-3s,3s-k\}\le-1.
+\]
+Merging used the path property of these shores. It gives no general
+conversion of an optimal overlapping cover into a disjoint one.
+
+\section{Examples approaching the bound}
+\begin{theorem}\label{examples}
+For integers $r\ge2$, $k\ge3r+3$, $t\ge0$ there are connected simple
+$k$-regular bipartite graphs on $k(k+2r+1)+t(k-1)$ vertices per part with
+$(\tau,\gamma,\delta)=(k+r,k+3r,k+3r)$.
+\end{theorem}
+
+Start with $K_{k,k}$ with left vertices $x,y_1,\ldots,y_{k-1}$ and right
+vertices $v_0,\ldots,v_{k-1}$. Each capital letter below represents a fresh
+pair, one vertex per side. Arrows use the left endpoint of their tail
+and right endpoint of their head, using core vertices themselves at the ends.
+For $0\le i<r$, abbreviate $(y_{i+1},v_{2i},v_{2i+1},v_{2r+i})$ by
+$(y,u,v,w)$. Replace $xu,xv,yw$ by a module with routes
+\[
+ x\to A\to u,\qquad x\to B\to C\to v,\qquad
+ y\to A\to B\to D\to w.
+\]
+For $2r\le j<k$ replace $xv_j$ by $x\to P_j\to v_j$.
+At a pair with $p$ incoming and $p$ outgoing arrows insert $k-p$
+parallel edges between its vertices. Here $p=2$ at $A,B$ and $1$
+elsewhere. Thus degrees are $k$. Each original edge has an undirected
+route using a separate internal copy at each visited pair, possible
+since $k-p\ge p$. These routes are edge-disjoint and span the graph,
+which is therefore connected.
+
+\newpage
+\subsection*{Upper certificates and witnesses}
+A perfect matching uses an internal copy or one incoming and one outgoing arrow
+at each pair. Following the matching from $x$ gives an ordinary route
+or one of $xAu,xABCv,xABDw,xBCv,xBDw$. The first branch can bypass
+$Au$, but every bypass passes through $C$ or $D$.
+Give a separate repeated color to each pair of arrows
+\[
+ \{xA,Au\},\quad \{BC,Cv\},\quad \{BD,Dw\},\quad
+ \{xP_j,P_jv_j\}
+\]
+in its own module or ordinary route. All other edges have fresh colors.
+Every path repeats, at total deficit $3r+k-2r=k+r$.
+Use the boundaries of $A,C,D$ and all ordinary pairs. No two chosen
+pairs are joined, and each path visits one. Their total cost is
+$T=5r+k-2r=k+3r\le2k-3$.
+
+To certify the lower bound assign witnesses as follows.
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Path & $xAu$ & $xBCv$ & $xBDw$ & $xP_jv_j$\\
+Weight per occurrence & 3 & 1 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use its arrows, one internal copy at every unused pair and a direct
+matching of the remaining core. The remaining square is complete minus
+a partial matching of $yw$ edges. Extend the forbidden positions to
+a permutation and cyclically shift its values to avoid them.
+The witnesses weigh $T$ in total.
+
+\begin{lemma}\label{weight}
+Every nonempty boundary has size strictly greater than the total weight
+of witnesses it covers.
+\end{lemma}
+\begin{proof}
+It suffices to consider size at most $T$. Complement the shore to
+include at most $k$ core vertices. For $a$ left and $b$ right core
+vertices inside, $2\le z=a+b\le k$ forces at least
+$kz-2ab\ge kz-z^2/2\ge2k-2$ crossings by the edge-disjoint routes.
+Hence there is at most one core vertex inside.
+
+\emph{No core vertex.} A pair is full if both vertices are inside,
+split if exactly one is. Without splits, let $a,b,c,d$ indicate full
+$A,B,C,D$ in a module. Its crossings $F$ and covered weight $W$ are
+\begin{align*}
+ F&=4a+4b+2c+2d-2ab-2bc-2bd,\\
+ W&=3a+\max(b,c)+\max(b,d).
+\end{align*}
+The links between pairs are $AB,BC,BD$, each counted twice before
+subtraction. A witness is covered exactly when its path visits a full
+pair. Thus $F-W=a+2b-2ab+(1-b)(c+d)>0$ for any nonempty choice.
+A full ordinary pair contributes two crossings for weight one.
+
+For $j$ split and $f$ full pairs with $j+f>0$, the links form a forest.
+Adding individual contributions and subtracting twice per selected
+link gives at least $kj+2f-2(j+f-1)=(k-2)j+2$ crossings. Thus at most
+one pair splits. Its module or ordinary route alone supplies at least
+$k$ crossings for weight at most five. Every other witness gets one
+extra hit on an internal copy at the split pair. Its previous hit
+count was even, so coverage is unchanged.
+
+\newpage
+\emph{One core vertex.} Three splits already cost $3(k-2)>T$ internally.
+With two, at least $2k-4$ internal copies cross, and at least $k-4$
+of the singleton's incident routes avoid both split pairs.
+
+With one split, at most one incident route uses the split pair, since
+the two routes through $A$ or $B$ have distinct endpoints on each side.
+Thus at least $k-1$ incident routes avoid it. A one-input split costs
+another $k-1$ internally. For a two-input split, count $k-2$ internal
+copies. Either all $k$ incident routes avoid the pair or the other
+route through it has both ends outside. In the latter case that route
+has another crossing besides the split internal copy, separate from
+the unaffected routes. Thus in all cases the boundary exceeds $T$.
+
+With no splits, start with the singleton's $k$ crossings. A module
+adds $F$ minus twice the number of arrows joining the singleton to
+full pairs, hence at least $F-4$. A covered witness must visit a full
+pair or it hits only at the singleton. Its module therefore contributes
+at most $W$ in covered weight, so the net change is at least $-3$
+for a nonempty module and zero for an empty one. A full ordinary
+pair incident to the singleton adds zero crossings and its witness
+hits once. Otherwise it adds two for weight at most one. The final
+difference is at least $k-3r\ge3$.
+\end{proof}
+
+Summing over any cover counts every witness at least once, including
+when cuts overlap or repeat. Lemma~\ref{weight} gives $\gamma\ge T$.
+
+\section{Removing the parallel edges}
+Replace one vertex by $K_{k,k-1}$ with the $k$ ports on its former side,
+assigning each incident edge copy its own port. This preserves degree
+and connectivity. The $k-1$ inner vertices use distinct ports in any
+perfect matching, leaving one external edge selected. Thus matchings
+project, and every old matching lifts by completing a $K_{k-1,k-1}$.
+Keep the old colors and use fresh colors internally. Lifting old shores
+by whole blocks preserves boundary identities, hence disjointness.
+
+\begin{lemma}\label{round}
+For integer $T$, if $\gamma\ge T$ before the replacement and $T\le2k-3$ with $k\ge9$,
+then $\gamma\ge T$ afterwards.
+\end{lemma}
+\begin{proof}
+In a cheaper cover discard cuts covering nothing. Each remaining cut
+has size at most $T$. An unsplit cut projects unchanged. For a split
+block take the complementary shore if needed so that $p\le k/2$ ports
+and $q$ inner vertices are inside. The internal crossings number
+\[
+ (k-1)p+(k-2p)q.
+\]
+Thus $p\ge2$ is impossible, $p=0$ requires $q=1$, and $p=1$ requires
+$q\le1$. In case $(1,1)$ the internal count is $2k-3$, leaving no
+external crossings. Rounding the block outside would give a one-edge
+old boundary, impossible: the difference of the two directional counts
+equals $k$ times the part imbalance, so boundaries smaller than $k$
+are balanced and even.
+
+\newpage
+In the two remaining cases round the whole block outside. For a lone
+inner vertex or a lone port whose external edge crosses, this removes
+a star of size $k$. If the lone port's external edge does not cross,
+rounding removes $k-1$ crossings and adds that edge. In every case
+the rounded size is at most $T-k+2<k$, so the rounded shore is balanced.
+
+If a projected matching misses this boundary, the original matching
+hits the cut exactly once. In the last case, missing the newly added
+edge forces the port to be matched internally. Thus any covered matching
+projects to one hitting the rounded cut, necessarily at least twice
+since a matching crosses a balanced shore equally in both directions.
+The rounded cut is nonempty since the original covered something.
+Every old matching lifts, so rounding the family gives a cheaper old
+cover, a contradiction. Overlaps after rounding are allowed.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorems~\ref{main} and~\ref{examples}]
+There are $m=4r+(k-2r)=k+2r$ pairs. Replace the left vertex of each
+pair in succession. This separates all parallel copies, since all
+parallel bundles were internal to pairs. Further replacements at
+arbitrary vertices preserve simplicity. Each replacement adds $k-1$
+vertices to each side, so after $t$ further steps the side size is
+$k+m+(m+t)(k-1)=k(k+2r+1)+t(k-1)$.
+
+By Lemma~\ref{round} and the lifted disjoint cover, $\gamma=\delta=T$
+throughout. The coloring gives $\tau\le k+r$, and the upper theorem
+already proved gives $3\tau\ge2k+\delta=3k+3r$. Hence $\tau=k+r$.
+Taking $k=3r+3$ gives both ratios equal to $(6r+3)/(4r+3)$, tending
+to $3/2$ from below.
+\end{proof}
+
+\paragraph{Example.}
+For $r=2$ and $k=9$ the two modules and five ordinary pairs give
+deficit $11$ and cover cost $15$. The simple graph has $126$ vertices
+per side before any extra replacements. In particular $15/11>4/3$.
+
+\paragraph{Computational checks.}
+The companion scripts \texttt{check\_two\_covers.py} and
+\texttt{branching\_gap.py} test the directed argument on finite networks
+and the weighted certificates on selected multigraphs, respectively.
+The proofs above do not depend on the programs.
+
+\paragraph{Contributions and AI use.}
+Akhil Ravuri directed the investigation, including the question of
+whether the ratios can exceed $3/2$. OpenAI Codex developed the
+constructions and proofs presented here, wrote the Python checks,
+drafted and edited the manuscript, and performed separate proof reviews.
+These reviews are internal. No formal verification of these theorems
+or claim of priority is made.
+
+\begin{thebibliography}{1}
+\bibitem{li}
+X. Li and Z. Xu, Rainbow number of matchings in regular bipartite graphs,
+\emph{Applied Mathematics Letters} \textbf{22} (2009), 1525--1528.
+\href{https://doi.org/10.1016/j.aml.2009.03.019}{doi:10.1016/j.aml.2009.03.019}.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,10 @@
 # Two covers for the same exit tails
 
+[Self-contained manuscript](../papers/sharp_cut_cover_ratio.pdf) | [LaTeX](../papers/sharp_cut_cover_ratio.tex)
+
+The manuscript proves the sharp supremum for both unrestricted and
+edge-disjoint covers. These notes record the development of the proof.
+
 Working proof by Codex for review, following Akhil Ravuri's question about
 the sharp ratio. Use [the uniform bound setup](uniform_bound.md), including
 its singleton matching lemma, and [the trimming step](representative_switches.md).
@@ -162,8 +167,23 @@ excluding both configurations that would require 41. Combined with
 [the branching construction](branching_gap.md) for $k=3r+3$,
 $r\ge2$, the ratios $(6r+3)/(4r+3)$ show that the supremum is $3/2$
 even for connected simple regular bipartite hosts with varying degree.
-No individual host attains it. The upper argument does not require
-edge-disjoint boundaries and gives no such conclusion for $\delta$.
+No individual host attains it.
+
+## Disjoint boundaries
+
+The node sets in each of the two covers are pairwise disjoint before
+taking boundaries. Whenever two such sets have $j\ge1$ edges between
+them, merge them. The cost drops by $2j-1$ because the $j$ edges
+were counted twice and one cut discount is lost. Every set remains
+reachable from outside, and every matching path still meets the union
+of the selected sets. Its endpoints are outside, so some boundary
+is hit at least twice. At termination no edge joins different sets,
+which makes the boundaries edge-disjoint. The fallback two-vertex
+bound uses one cut. For degree two, take a pair from each alternating
+matching of a cycle of length at least four, as in the manuscript.
+
+Thus $2\delta\le3\tau-1$ as well. This uses the path property of
+the constructed covers and does not prove $\gamma=\delta$ generally.
 
 ## Reproduction and scope
 
@@ -181,7 +201,9 @@ characters give colors in path order followed by the extra cycle.
 The columns after the name count partitions, avoiding partitions,
 representative selections, selections with nonempty $U$, fixed entries
 requiring charges, additional absorptions and additional absorptions
-with a counted fixed entry. These finite tests cover the directed
+with a counted fixed entry. The final column counts merges across all
+covers tested. The checker explicitly tests disjointness, cost and path
+coverage after merging. These finite tests cover the directed
 step only. Two separate Codex reviews found no gap in the hand argument.
 External mathematical review remains pending. No Lean verification
 of this theorem or priority claim is implied.

@@ -19,6 +19,7 @@ def test(name, paths, cycle=(), cases=None):
     paths = list(walks(0,{0},set()))
     complete = [vs for v,vs,_ in paths if v==1]
     count = avoiding = selections = second = charges = absorbed = partial = 0
+    merge_count = 0
     for c in partitions(len(edges)) if cases is None else cases:
         assert len(c)==len(edges)
         count += 1
@@ -40,7 +41,28 @@ def test(name, paths, cycle=(), cases=None):
             assert all(edges[i][0] in set().union(*sets) for i in exits)
             sizes = [sum((u in S)!=(v in S) for u,v in edges) for S in sets]
             assert all(z>0 and z%2==0 for z in sizes)
-            return sum(sizes)-len(sets)
+            initial = sum(sizes)-len(sets)
+            # Verify the disjoint version by taking connected components
+            # of the adjacency graph on the selected shores.
+            nonlocal merge_count
+            parts = list(sets)
+            assert sum(map(len,parts)) == len(set().union(*parts))
+            for u,v in edges:
+                left = next((D for D in parts if u in D), None)
+                right = next((D for D in parts if v in D), None)
+                if left is not None and right is not None and left is not right:
+                    parts.remove(left)
+                    parts.remove(right)
+                    parts.append(left | right)
+            merge_count += len(sets)-len(parts)
+            cuts = [{i for i,(u,v) in enumerate(edges) if (u in D)!=(v in D)}
+                    for D in parts]
+            assert all(cuts) and len(set().union(*cuts)) == sum(map(len,cuts))
+            assert sum(len(C)-1 for C in cuts) <= initial-(len(sets)-len(parts))
+            for v,_,path in paths:
+                if v==1:
+                    assert any(len(path & C)>=2 for C in cuts)
+            return initial
 
         for choice in product(*classes.values()):
             selections += 1
@@ -103,7 +125,7 @@ def test(name, paths, cycle=(), cases=None):
             assert first<=k+3*s+m-a-h-1
             assert other<=k+3*s+h+a-m-len(extra)-1
             assert min(first,other)<=k+3*s-1
-    print(name,count,avoiding,selections,second,charges,absorbed,partial,flush=True)
+    print(name,count,avoiding,selections,second,charges,absorbed,partial,merge_count,flush=True)
 
 
 if __name__ == '__main__':

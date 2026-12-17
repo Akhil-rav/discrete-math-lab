@@ -1,5 +1,10 @@
 # How much can a cut restriction cost for rainbow perfect matchings?
 
+[Self-contained manuscript](../papers/sharp_cut_cover_ratio.pdf) | [LaTeX](../papers/sharp_cut_cover_ratio.tex)
+
+The manuscript proves the sharp supremum for both unrestricted and
+edge-disjoint covers. These notes record the development of the proof.
+
 See [the two-cover proof](two_covers.md) for the sharp $3/2$ supremum of $\gamma/\tau$ and the resolution of the degree-21 cases.
 
 A color class can force a collision in a perfect matching by containing
