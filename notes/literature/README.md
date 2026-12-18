@@ -5,6 +5,8 @@ color-coding, and expansion. The table distinguishes checked theorem statements
 from metadata and abstracts. [Source records](source_records.md) give versions,
 locators, verification dates, and access limits.
 
+[Prior art for the sharp matching cut-cover ratios](sharp_cut_cover_ratio.md) compares the two bounds with known results and lists unresolved sources.
+
 ## Selected sources
 
 | ID | Source | What was checked | Repository use |
