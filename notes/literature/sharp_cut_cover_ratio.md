@@ -250,3 +250,26 @@ invariants. No assertion is made about unpublished work. For a stronger
 assessment, obtain the missing articles above, check the references and
 citing papers in those databases, and ask matching theorists about the
 parity-restricted decrement formulation.
+
+## Full-text follow-up, 17 December 2026
+
+The revised manuscript uses the two Jin papers on regular hosts and
+cubic perfect matchings as subject references only. Its numerical
+comparisons use the accessible texts linked above. In particular the
+Li–Xu locators follow the Nankai manuscript, whose title omits the
+initial “The” present in the journal record.
+
+A second pass checked public publisher pages, Crossref links, OpenAlex
+locations, Semantic Scholar open-PDF records and title searches including
+institutional sites. None supplied a readable full paper for the seven
+outstanding items (three Jin papers, Li et al. on hypercubes, Yang–Bai,
+Liu et al. and Lukot’ka–Rollová). This describes access during the check,
+not the availability of copies elsewhere.
+
+One misleading lead is worth recording. The arXiv link beside the parity
+paper on [Lukoťka’s page](https://www.dcs.fmph.uniba.sk/~lukotka/)
+led to [a different article on cycle covers](https://arxiv.org/abs/1509.07430).
+[Rollová’s conference abstract](https://umv.science.upjs.sk/c%26c/history/15abs.pdf#page=20)
+describes minimum representatives under switching. For the parity
+equivalence in the draft, use Zhao, Dong and Chen directly. The proof of
+the ratio bound is independent of the parity interpretation.

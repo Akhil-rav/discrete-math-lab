@@ -32,18 +32,19 @@ A perfect matching is rainbow if its edges have distinct colors. Minimize
 $|E(G)|$ minus the number of colors used over all edge colorings with
 no rainbow perfect matching. Write $\tau$ for this minimum.
 
-For a simple host the rainbow number of Li and Xu~\cite{li} is the
-least number of colors forcing a rainbow copy. Thus
-$\tau=|E(G)|+1-\mathrm{rb}(G,nK_2)$, since merging colors preserves
-avoidance. Their large-order formula for matchings of size $m$ assumes
-$n>3(m-1)$, which excludes $m=n$ here.
-
 A cut is a nonempty full boundary $\partial S$ of a vertex set.
 It covers a matching if at least two matching edges cross it. Minimize
 $\sum_C(|C|-1)$ over finite cut families covering every perfect matching,
 writing $\gamma$ for the minimum and $\delta$ for the minimum with pairwise
 edge-disjoint cuts. Making each cut monochromatic costs at most $|C|-1$
 color identifications, even with overlaps. Thus $\tau\le\gamma\le\delta$.
+
+Why allow several cuts? On a six-cycle the two alternating perfect
+matchings partition the edges. A single cut covering both needs at least
+four edges, so it costs at least three. Instead choose two edges from
+each matching. Each pair bounds an interval of the cycle, and the two
+cuts together cost only two. The challenge is to compare the best such
+family with an arbitrary way of forcing a repeated color.
 
 \begin{theorem}\label{main}
 For every such host,
@@ -54,9 +55,58 @@ Both $\gamma/\tau$ and $\delta/\tau$ have supremum $3/2$, even restricted
 to connected simple hosts with varying degree.
 \end{theorem}
 
+\newpage
+\section*{Related work and proof strategy}
+
+\paragraph{The coloring parameter.}
+Write $A(G)$ for the maximum number of colors in an avoiding coloring.
+For simple hosts, the rainbow number in Li and Xu~\cite{li} is the least
+number of colors that forces a rainbow copy. Since merging colors
+preserves avoidance,
+\[
+ \tau=|E(G)|-A(G)=|E(G)|+1-\mathrm{rb}(G,nK_2).
+\]
+Their Theorem~2.3 gives $k\le\tau\le 2k-1$. Their exact formula in
+Theorem~2.6 requires $n>3(m-1)$ for a matching of size $m$, which
+excludes $m=n$ here. For $K_{n,n}$ with $n\ge3$, Li, Tu and
+Jin~\cite[Theorem~2.5]{ltj} give $\mathrm{rb}=n(n-2)+2$. Hence
+$\tau=2n-1$, and the cut around two left vertices attains this cost.
+For further work on the anti-Ramsey problem see Jin et al.\ on
+regular bipartite hosts~\cite{reg} and on perfect matchings in cubic
+bipartite hosts~\cite{jin}.
+
+\paragraph{One set versus a family.}
+Form a hypergraph on $E(G)$ whose hyperedges are the perfect matchings.
+Its decrement is exactly $\tau$, since each hyperedge must contain a
+repeated color. If $t_2$ is the minimum size of a set meeting each
+hyperedge at least twice, Bujt\'as and Tuza~\cite[Proposition~9]{bt}
+give $t_2/2\le\tau\le t_2-1$. Here $t_2=2k$ by the matching
+transversal formula of Zenklusen et al.~\cite[Proposition~4.6]{zen}
+for simple regular bipartite graphs. Indeed, the $k$ disjoint perfect
+matchings require two edges each, and two left stars suffice, also
+with parallel edges. For a family, it is no longer
+enough for a matching to hit the union twice. Both hits must belong to
+the same cut.
+
+\paragraph{Why boundaries?}
+Every perfect matching crosses a shore with the parity of its size.
+Conversely, in a bipartite matching-covered graph, an edge set meeting
+every perfect matching with the same parity is a shore boundary,
+possibly empty~\cite[Theorem~1.3 and Proposition~2.1(i)]{zhao}.
+Each connected component here is matching covered by factorization.
+Varying one component matching at a time gives the same characterization
+on the whole graph by taking the union of the component shores.
+Thus $\delta$ is precisely the minimum avoiding deficit when each
+nonsingleton color class has constant intersection parity. Such classes
+are disjoint cuts, and conversely each cut in a disjoint cover can
+receive its own color, with private colors elsewhere.
+
+\paragraph{Strategy.}
 A shore of two left vertices gives $2k-1$. Degree counting gives Hall's
 condition, so repeated removal of perfect matchings factors the graph into
 $k$ of them. Each factor costs at least one repeat. Put $s=\tau-k\ge0$.
+We turn a matching of edges of globally unique colors into a directed path problem
+and build two covers. The less expensive of the two suffices.
 We need only show $\delta\le k+3s$ when $3s<k-1$.
 
 \newpage
@@ -153,7 +203,8 @@ in $H$. All reachability below starts at $x$ unless specified.
 For each exit with reachable tail in $H$, every retained path to that
 tail uses its color representative. For each such arc $e$ take the set
 of reachable nodes requiring $e$ on every retained path. These sets are
-nested or disjoint. If two arcs are required at one node, order them on
+nested or disjoint, as in the dominator tree of a flowgraph after
+subdividing each arc~\cite[Theorem~1]{dom}. If two arcs are required at one node, order them on
 a simple path there. Every path to the later arc's tail requires the
 earlier arc, by appending the suffix and erasing cycles. Thus requiring
 the later arc implies requiring the earlier. The only possible retained
@@ -169,7 +220,8 @@ and $a=q-t$. At most $a$ groups contain tails of multiple exits.
 Even exits at the same tail count separately.
 
 \newpage
-Call a group touched if it receives an arc from $U$ in the full graph.
+Call an arc from $U$ into a group in the full graph a \emph{contact}.
+A group receiving a contact is \emph{touched}.
 Let $m$ be their number. Every matching path leaves $R$, so it suffices
 to cover the exit tails. When $U$ is empty the groups suffice, with total
 incoming count at most $t+h+q-k$. Lemma~\ref{merge} gives cost at most
@@ -208,7 +260,7 @@ enters the maximal set. Its tail does not require it, but every node
 of the suffix from its head does, by concatenation. That suffix survives
 trimming. Uniqueness of the retained entry proves the assertion.
 
-Take a rainbow path to the start of a contact from $U$, then the contact
+Take a rainbow path to the tail of a contact into this group, then the contact
 and a retained path inside the group to the exit tail. The walk has a
 last variable arc $d$, since fixed arcs alone cannot reach $U$.
 Its head lies in $M$ and the fixed suffix avoids $f$. Indeed any part
@@ -376,6 +428,7 @@ Summing over any cover counts every witness at least once, including
 when cuts overlap or repeat. Lemma~\ref{weight} gives $\gamma\ge T$.
 
 \section{Removing the parallel edges}
+We splice with $K_{k,k}$ in the sense of Lu et al.~\cite[before Lemma~1.10]{lu}.
 Replace one vertex by $K_{k,k-1}$ with the $k$ ports on its former side,
 assigning each incident edge copy its own port. This preserves degree
 and connectivity. The $k-1$ inner vertices use distinct ports in any
@@ -441,10 +494,16 @@ deficit $11$ and cover cost $15$. The simple graph has $126$ vertices
 per side before any extra replacements. In particular $15/11>4/3$.
 
 \paragraph{Computational checks.}
-The companion scripts \texttt{check\_two\_covers.py} and
-\texttt{branching\_gap.py} test the directed argument on finite networks
-and the weighted certificates on selected multigraphs, respectively.
-The proofs above do not depend on the programs.
+The companion program
+\href{https://github.com/Akhil-rav/discrete-math-lab/blob/9ec888a86aa8c288622ca8ec1621554639cf84cd/experiments/check_two_covers.py}{\texttt{check\_two\_covers.py}}
+tests the directed argument on ten networks.
+The program
+\href{https://github.com/Akhil-rav/discrete-math-lab/blob/9ec888a86aa8c288622ca8ec1621554639cf84cd/experiments/branching_gap.py}{\texttt{branching\_gap.py}}
+checks the cut weights on nine base multigraphs. For the example above
+it also counts the crossings directly on the candidate shores, giving
+the same minimum slack of zero. Neither calculation enters the proofs.
+
+\newpage
 
 \paragraph{Contributions and AI use.}
 Akhil Ravuri directed the investigation, including the question of
@@ -454,10 +513,49 @@ drafted and edited the manuscript, and performed separate proof reviews.
 These reviews are internal. No formal verification of these theorems
 or claim of priority is made.
 
-\begin{thebibliography}{1}
+\paragraph{Reading the references.}
+Titles link to the cited versions. For preprints and author manuscripts,
+the numbering follows those versions.
+
+\begin{thebibliography}{9}
+\small
+
+\bibitem{bt}
+C. Bujt\'as and Z. Tuza,
+\href{https://arxiv.org/pdf/1310.7964v1}{Approximability of the upper chromatic number of hypergraphs},
+\emph{Discrete Mathematics} \textbf{338} (2015), 1714--1721.
+\bibitem{reg}
+Z. Jin, O. Nweit, K. Wang and Y. Wang,
+\href{https://doi.org/10.1142/S1793830917500197}{Anti-Ramsey numbers for matchings in regular bipartite graphs},
+\emph{Discrete Mathematics, Algorithms and Applications} \textbf{9} (2017), 1750019.
+\bibitem{jin}
+Z. Jin, W. Zhou, T. Yu and Y. Sun,
+\href{https://doi.org/10.1016/j.disc.2024.114011}{Anti-Ramsey number for perfect matchings in 3-regular bipartite graphs},
+\emph{Discrete Mathematics} \textbf{347} (2024), 114011.
+\bibitem{dom}
+T. Lengauer and R. E. Tarjan,
+\href{https://doi.org/10.1145/357062.357071}{A fast algorithm for finding dominators in a flowgraph},
+\emph{ACM Transactions on Programming Languages and Systems}
+\textbf{1} (1979), 121--141.
+\bibitem{ltj}
+X. Li, J. Tu and Z. Jin,
+\href{https://arxiv.org/pdf/math/0610910v1}{Bipartite rainbow numbers of matchings},
+\emph{Discrete Mathematics} \textbf{309} (2009), 2575--2578.
 \bibitem{li}
-X. Li and Z. Xu, Rainbow number of matchings in regular bipartite graphs,
+X. Li and Z. Xu,
+\href{https://cfc.nankai.edu.cn/_upload/article/files/d2/e7/02ad99784f4bbe19008160bb92ce/c5836e13-020f-4f71-aea4-4e0d1b97b178.pdf}{The rainbow number of matchings in regular bipartite graphs},
 \emph{Applied Mathematics Letters} \textbf{22} (2009), 1525--1528.
-\href{https://doi.org/10.1016/j.aml.2009.03.019}{doi:10.1016/j.aml.2009.03.019}.
+\bibitem{lu}
+F. Lu, N. Kothari, X. Feng and L. Zhang,
+\href{https://arxiv.org/pdf/1902.09260v2}{Equivalence classes in matching covered graphs},
+\emph{Discrete Mathematics} \textbf{343} (2020), 111945.
+\bibitem{zen}
+R. Zenklusen, B. Ries, C. Picouleau, D. de Werra, M.-C. Costa and C. Bentz,
+\href{https://cedric.cnam.fr/~bentzc/Files/DM_09.pdf}{Blockers and transversals},
+\emph{Discrete Mathematics} \textbf{309} (2009), 4306--4314.
+\bibitem{zhao}
+X. Zhao, F. Dong and S. Chen,
+\href{https://arxiv.org/pdf/1812.06240v1}{On non-feasible edge sets in matching-covered graphs},
+arXiv:1812.06240v1 (2018).
 \end{thebibliography}
 \end{document}
