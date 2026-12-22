@@ -1,0 +1,53 @@
+Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+Checking Charging.lean
+'SharpRatio.Network.fixedRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.uniqueGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.chargeExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.lemma4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.charging' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.lemma4_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.reachable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.chooseRepresentatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Groups.lean
+'SharpRatio.Network.laminar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.extraInjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.twoSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Exits.lean
+'SharpRatio.Network.retainedExit' does not depend on any axioms
+'SharpRatio.Network.exitGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.exitBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Grid.lean
+'SharpRatio.Grid.two_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Grid.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Merging.lean
+'SharpRatio.Merging.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Merging.merge_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PathCover.lean
+'SharpRatio.Merging.pathCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Merging.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Merging.lemma3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Weights.lean
+'SharpWeights.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpWeights.heavy_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpWeights.strict_module' does not depend on any axioms
+'SharpWeights.singleton_module' does not depend on any axioms
+'SharpWeights.split_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpWeights.split_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpWeights.one_core_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rounding.lean
+'SharpRatio.Rounding.round_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Rounding.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Rounding.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Rounding.small_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Rounding.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bounds.lean
+'SharpRatio.Bounds.two_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Bounds.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Bounds.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Bounds.exact_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Bounds.strict_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Bounds.near_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Bounds.sharp_supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 9 files and 42 axiom reports.
