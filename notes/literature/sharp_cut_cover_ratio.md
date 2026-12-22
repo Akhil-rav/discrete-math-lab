@@ -273,3 +273,48 @@ led to [a different article on cycle covers](https://arxiv.org/abs/1509.07430).
 describes minimum representatives under switching. For the parity
 equivalence in the draft, use Zhao, Dong and Chen directly. The proof of
 the ratio bound is independent of the parity interpretation.
+
+## Follow-up on the missing texts, 21 December 2026
+
+**One range identified indirectly.** The publisher-indexed introduction
+to [R. Li, Y. Ma, Z. Qin and Y. Zhao, Theorem 1.3](https://www.sciencedirect.com/science/article/abs/pii/S0096300324006155)
+attributes the following statement to reference [5]. The publisher's
+[Crossref deposit](https://api.crossref.org/works/10.1016/j.amc.2024.129154)
+identifies reference key `10.1016/j.amc.2024.129154_br0050` with
+[the Jin–Nweit–Wang–Wang paper](https://doi.org/10.1142/S1793830917500197).
+Theorem 1.3 is the numbering in the **citing** paper.
+
+With degree $s\ge3$, side size $p$ and target matching size $q\ge2$,
+the reproduced formula for the maximum avoiding color count is
+$s(q-2)+1$ when $p>(3-2/s)(q-1)$. This improves the Li–Xu order
+threshold, but at $q=p$ we have $p/(p-1)\le2<3-2/s$.
+Thus this particular statement cannot apply to our perfect matchings.
+The original article may have further results. Its full theorem list,
+proofs and structural arguments remain unchecked.
+
+**Index coverage.** OpenAIRE returned records for all seven DOIs,
+without an accessible manuscript in the locations checked. The zbMATH
+Open API now returned individual records for
+[Jin et al. on regular hosts](https://zbmath.org/6722495),
+[the cubic perfect case](https://zbmath.org/7851559),
+[Jin on cubic hosts](https://zbmath.org/7041578),
+[the hypercube paper](https://zbmath.org/8030249),
+[Liu et al.](https://zbmath.org/7730977) and
+[Lukot’ka–Rollová](https://zbmath.org/6739829).
+Only DOI links appeared in their links fields. Some summaries were
+unavailable for licensing reasons. The summary for Lukot’ka–Rollová
+supports the signed-graph terminology but gives no proof to check.
+A Yang–Bai lookup did not yield a usable record here.
+
+The zbMATH title query `ti:"anti-Ramsey" & ti:"regular bipartite"`
+returned the three Jin papers. Pairing “anti-Ramsey” with “perfect
+matchings” also returned [A. Ghalavand, arXiv:2610.11441](https://arxiv.org/pdf/2610.11441).
+The definition on p. 1 and statement following Theorem 1.1 on p. 2
+concern replacing a perfect matching target by certain spanning even
+linear forests on a complete host. The comparison here keeps the host
+and target fixed and restricts how color repetitions are imposed.
+Other title queries pairing matching with decrement, or perfect matchings
+with cut covers or transversals, returned HTTP 404 and were inconclusive.
+
+No complete text of the seven missing articles was recovered. These
+checks narrow one scope question and do not establish priority.
