@@ -73,4 +73,31 @@ Checking Assembly.lean
 'SharpRatio.singletonNear' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SharpRatio.directedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SharpRatio.liveBound' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked 15 files and 59 axiom reports.
+Checking Completion.lean
+'SharpRatio.Avoid.noPerfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Avoid.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Incidence.lean
+'SharpRatio.Incidence.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Incidence.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Incidence.exactTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Incidence.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Factors.lean
+'SharpRatio.Hall.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CountFactors.lean
+'SharpRatio.Hall.countFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Regions.lean
+'SharpRatio.Hall.nmono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Hall.contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Hall.neighbor_submod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Hall.regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Repair.lean
+'SharpRatio.Hall.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Links.lean
+'SharpRatio.Hall.links' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LinkGrid.lean
+'SharpRatio.linkGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Avoidance.lean
+'SharpRatio.singletonAlmost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Contraction.lean
+'SharpRatio.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 25 files and 76 axiom reports.

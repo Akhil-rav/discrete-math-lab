@@ -2,11 +2,10 @@
 
 [Manuscript](../../papers/sharp_cut_cover_ratio.tex) · [Compiler output](output.txt) · [Run checks](check.py)
 
-The directed charging result in Lemma 4 and the directed cover argument in
-Lemma 3 have Lean proofs. **There is no end-to-end Lean theorem here for
-the sharp graph ratio.** The remaining files verify parts of the argument
-with explicit hypotheses. Codex wrote and compiled these sources during
-the internal review of revision `a3cda97`.
+Lemma 2, the directed charging result in Lemma 4 and the directed cover
+argument in Lemma 3 have Lean proofs. **The sharp graph ratio still lacks
+an end-to-end Lean proof.** Codex wrote and compiled these modules.
+The statements below describe where additional hypotheses enter.
 
 ## Reproduce
 
@@ -80,8 +79,39 @@ colors of size at least n−2. This statement does not require avoidance.
 The last unit of deficiency matters. On two disjoint triple-edge bundles,
 give each bundle colors A, B, C. The deficit is three and there are no
 single edges, but two different colors give a rainbow perfect matching.
-To reach n−1 in the manuscript we still need to use avoidance to produce
-the alternating regions and link hypotheses of Grid.impossible.
+[Avoidance.lean](Avoidance.lean) proves `SharpRatio.singletonAlmost`.
+Under the same numerical hypotheses, if no perfect matching is rainbow,
+there is a matching of exactly n−1 globally single edges. No connectedness
+or simplicity assumption is needed. The two parts are indexed separately
+by the same finite type. The proof uses Hall sets in place of alternating paths.
+
+1. Suppose a left set has deficiency two. Taking the complement of its
+   neighborhood gives a right set of deficiency two. On each side,
+   [Regions.lean](Regions.lean) finds the least such set. Two vertices
+   in it are incompatible if equal or if some deficiency-one set misses both.
+2. [Repair.lean](Repair.lean) shows that adding two links differing in
+   both compatibility classes repairs every Hall inequality. A deficiency-two
+   set gets both new neighbors. A deficiency-one set missing a vertex of
+   the least set becomes deficient by two on taking their union, so both
+   new targets are outside its neighborhood and at least one tail lies
+   inside. Otherwise both tails lie inside and the dual classes prevent
+   both targets from already being neighbors.
+3. [Completion.lean](Completion.lean) now forces equal link colors.
+   [Factors.lean](Factors.lean) constructs a perfect-matching factorization.
+   [Incidence.lean](Incidence.lean), [CountFactors.lean](CountFactors.lean)
+   and [Links.lean](Links.lean) count the factors with exactly two
+   nonsingle edges and show how they supply compatible link pairs.
+   [LinkGrid.lean](LinkGrid.lean) restricts the color budget to those
+   links and applies [Grid.lean](Grid.lean) to rule out deficiency two.
+
+[Contraction.lean](Contraction.lean) identifies each matched right endpoint
+with its left partner and sends the free right endpoint to a separate sink.
+The directed graph retains loops. For any singleton matching of size n−1
+under avoidance, no palette reaches the sink and every perfect matching
+supports a walk there. The proof uses a deficient Hall set to obstruct a
+palette walk and counts reachable endpoints for the converse. This ambient
+network uses only endpoints and colors. The restricted network, exit
+labels and representative choices for Lemma 4 still need to be constructed.
 
 [First.lean](First.lean) and [Second.lean](Second.lean) classify internal
 entries into the proposed shores. [Sums.lean](Sums.lean) counts these
@@ -105,16 +135,12 @@ of both partitions as inputs to the directed covering theorem.
 
 ## Other results and remaining interfaces
 
-* [Grid.lean](Grid.lean) proves the final two-color obstruction of Lemma 2.
-  The link counts, class compatibility rule and mate hypotheses are inputs.
-  Hall deficiency, alternating regions, factorization and the passage to
-  the contracted graph remain handwritten.
 * [Merging.lean](Merging.lean) and [PathCover.lean](PathCover.lean) use
   actual finite edge boundaries. Given a partition of reachable balanced
   internal vertices and arc sets supporting source-to-sink walks through
   their union, `SharpRatio.Merging.lemma3` gives nonempty pairwise
   edge-disjoint boundaries with two hits and the sum-of-entry-costs bound.
-  The passage from perfect matchings to these walks remains to be linked.
+  It remains to prove the walks visit the required union of shores.
 * [Bounds.lean](Bounds.lean) derives the upper estimates from the two
   counts, degree and star bounds and the cycle case. The proof of
   `sharp_supremum` takes a set of real numbers with a strict upper bound
