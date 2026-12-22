@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
-ORDER = ["Charging", "Groups", "Exits", "Grid", "Merging", "PathCover", "Weights", "Rounding", "Bounds"]
+ORDER = ["Charging", "Groups", "Exits", "Grid", "Merging", "PathCover", "Weights", "Rounding", "Bounds", "Hall", "Budgets", "First", "Second", "Sums", "Assembly"]
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 
 

@@ -65,6 +65,44 @@ without assuming the assignment. [Exits.lean](Exits.lean) proves that in
 finite networks every reachable exit tail lies in a maximal trimmed group
 and that both proposed shore systems contain every exit tail.
 
+## Hall deficiency and cover counts
+
+[Hall.lean](Hall.lean) uses Mathlib's finite Hall theorem with dummy
+right vertices. Parallel edges remain distinct elements of the edge
+type. [Budgets.lean](Budgets.lean) proves the color-class identity,
+the bound on nonsingle edges and the deficit budget for exits assuming
+the indicated set inclusions and representative conditions.
+
+In [Assembly.lean](Assembly.lean), `singletonNear` combines the first two
+steps. If the two endpoint maps have constant fiber size k ≥ 3, the
+deficit is k+s and 2s ≤ k−2, there is a matching of globally unique
+colors of size at least n−2. This statement does not require avoidance.
+The last unit of deficiency matters. On two disjoint triple-edge bundles,
+give each bundle colors A, B, C. The deficit is three and there are no
+single edges, but two different colors give a rainbow perfect matching.
+To reach n−1 in the manuscript we still need to use avoidance to produce
+the alternating regions and link hypotheses of Grid.impossible.
+
+[First.lean](First.lean) and [Second.lean](Second.lean) classify internal
+entries into the proposed shores. [Sums.lean](Sums.lean) counts these
+entries without duplication and proves that groups containing multiple
+exit tails number at most q−t. Use exit **arc copies** for the index X,
+with a map to their tails. Different exits with one tail do not need
+separate charges. With h deleted arcs, t maximal groups, u untouched
+groups and v surviving groups, the internal entry sums are bounded by
+
+* t + h for the merged region and untouched groups,
+* v + (q−t) + 2h for the enlarged region and surviving groups.
+
+The conditional theorem `directedBound` uses both sums to derive
+δ ≤ k+3s. Its inputs include the exit budget and the two inequalities
+comparing δ with the costs calculated from the actual entry sums.
+Those inequalities count one additional shore and are intended for
+nonempty U. The separate theorem `liveBound` omits that discount.
+Still required are the link from the contracted graph to the budget,
+the count of external entries by degree balance, and the construction
+of both partitions as inputs to the directed covering theorem.
+
 ## Other results and remaining interfaces
 
 * [Grid.lean](Grid.lean) proves the final two-color obstruction of Lemma 2.
@@ -81,7 +119,7 @@ and that both proposed shore systems contain every exit tail.
   counts, degree and star bounds and the cycle case. The proof of
   `sharp_supremum` takes a set of real numbers with a strict upper bound
   and the specified family of ratios as hypotheses. The formalization
-  still needs to construct the two finite partitions and derive all of
+  still needs to construct the two finite partitions and complete the graph-level derivation of
   `CoverCounts` from the graph, including the exit and deletion budgets.
 * [Weights.lean](Weights.lean) checks the nine-arrow unsplit module,
   several counting inequalities and the double count over finite indexed

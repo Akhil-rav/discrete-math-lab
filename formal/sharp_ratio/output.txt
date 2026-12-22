@@ -50,4 +50,27 @@ Checking Bounds.lean
 'SharpRatio.Bounds.strict_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SharpRatio.Bounds.near_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SharpRatio.Bounds.sharp_supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked 9 files and 42 axiom reports.
+Checking Hall.lean
+'SharpRatio.Hall.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Hall.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Budgets.lean
+'SharpRatio.Budgets.repeated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Budgets.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Budgets.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Budgets.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Budgets.exit_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking First.lean
+'SharpRatio.Network.firstKept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.allLiveEntry' does not depend on any axioms
+'SharpRatio.Network.firstCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.firstSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Second.lean
+'SharpRatio.Network.secondCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sums.lean
+'SharpRatio.Network.secondSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.exitCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Assembly.lean
+'SharpRatio.singletonNear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.directedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.liveBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 15 files and 59 axiom reports.
