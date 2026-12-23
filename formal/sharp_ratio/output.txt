@@ -112,4 +112,18 @@ Checking Restricted.lean
 Checking Cost.lean
 'SharpRatio.Merging.entrySum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SharpRatio.Merging.coverCost' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked 29 files and 84 axiom reports.
+Checking Parts.lean
+'SharpRatio.Network.firstParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.secondParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.liveParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ApplyCost.lean
+'SharpRatio.Network.restrictedCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutLift.lean
+'SharpRatio.CutLift.familyExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.CutLift.boundary_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.CutLift.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwoPartitions.lean
+'SharpRatio.Network.twoPartitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GraphCover.lean
+'SharpRatio.lowDeficitCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 34 files and 93 axiom reports.

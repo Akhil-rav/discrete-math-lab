@@ -129,9 +129,7 @@ The conditional theorem `directedBound` uses both sums to derive
 comparing δ with the costs calculated from the actual entry sums.
 Those inequalities count one additional shore and are intended for
 nonempty U. The separate theorem `liveBound` omits that discount.
-Still required are the link from the contracted graph to the budget,
-the count of external entries by degree balance, and the construction
-of both partitions as inputs to the directed covering theorem.
+TwoPartitions.lean now supplies these inequalities in both cases.
 
 ## Other results and remaining interfaces
 
@@ -140,13 +138,11 @@ of both partitions as inputs to the directed covering theorem.
   internal vertices and arc sets supporting source-to-sink walks through
   their union, `SharpRatio.Merging.lemma3` gives nonempty pairwise
   edge-disjoint boundaries with two hits and the sum-of-entry-costs bound.
-  It remains to prove the walks visit the required union of shores.
+  Restricted.lean proves the exit-tail visit used for both partitions.
 * [Bounds.lean](Bounds.lean) derives the upper estimates from the two
   counts, degree and star bounds and the cycle case. The proof of
   `sharp_supremum` takes a set of real numbers with a strict upper bound
-  and the specified family of ratios as hypotheses. The formalization
-  still needs to construct the two finite partitions and complete the graph-level derivation of
-  `CoverCounts` from the graph, including the exit and deletion budgets.
+  and the specified family of ratios as hypotheses. The sharpness construction and its transfer to simple hosts remain incomplete.
 * [Weights.lean](Weights.lean) checks the nine-arrow unsplit module,
   several counting inequalities and the double count over finite indexed
   covers. Duplicate cuts may use different indices. The actual witness
@@ -166,4 +162,6 @@ are separate checks. No search output is assumed by the Lean proofs.
 
 [Balance.lean](Balance.lean) proves that a shore containing the free source and excluding the sink has exactly k more outgoing than incoming arcs. [ExitBudget.lean](ExitBudget.lean) counts individual exit copies and bounds their number plus the deleted internal arcs by the coloring deficit. [Restricted.lean](Restricted.lean) follows a walk to its first exit and locates that exit tail in each proposed system of shores.
 
-[Cost.lean](Cost.lean) proves the cost inequality for a partition satisfying the hypotheses of the directed cover lemma. Each external entry can enter at most one part. To apply this bound to the original graph, the two specific families still need their ambient partitions, cardinalities and internal entry sums identified, and the resulting directed cuts need to be realized as shore boundaries of the bipartite graph.
+[Cost.lean](Cost.lean) proves the cost inequality for a partition satisfying the hypotheses of the directed cover lemma. Each external entry can enter at most one part. Parts.lean constructs both partitions with their exact counts and entry sums. ApplyCost.lean transfers those sums to ambient shores. CutLift.lean preserves boundary edge copies and cost under the pullback to the bipartite graph.
+
+[GraphCover.lean](GraphCover.lean) proves that when k ≥ 3, the avoiding deficit is k+s, and 2s ≤ k−2, there exists a pairwise edge-disjoint family of nonempty boundaries of total cost at most k+3s hitting every perfect matching twice in some boundary.
