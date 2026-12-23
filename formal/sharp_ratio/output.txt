@@ -1,0 +1,129 @@
+Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+Checking Charging.lean
+'SharpRatio.Network.fixedRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.uniqueGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.chargeExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.lemma4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.charging' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.lemma4_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.reachable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.chooseRepresentatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Groups.lean
+'SharpRatio.Network.laminar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.extraInjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.twoSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Exits.lean
+'SharpRatio.Network.retainedExit' does not depend on any axioms
+'SharpRatio.Network.exitGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.exitBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Grid.lean
+'SharpRatio.Grid.two_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Grid.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Merging.lean
+'SharpRatio.Merging.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Merging.merge_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PathCover.lean
+'SharpRatio.Merging.pathCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Merging.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Merging.lemma3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Weights.lean
+'SharpWeights.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpWeights.heavy_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpWeights.strict_module' does not depend on any axioms
+'SharpWeights.singleton_module' does not depend on any axioms
+'SharpWeights.split_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpWeights.split_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpWeights.one_core_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rounding.lean
+'SharpRatio.Rounding.round_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Rounding.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Rounding.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Rounding.small_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Rounding.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bounds.lean
+'SharpRatio.Bounds.two_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Bounds.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Bounds.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Bounds.exact_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Bounds.strict_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Bounds.near_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Bounds.sharp_supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Hall.lean
+'SharpRatio.Hall.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Hall.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Budgets.lean
+'SharpRatio.Budgets.repeated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Budgets.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Budgets.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Budgets.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Budgets.exit_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking First.lean
+'SharpRatio.Network.firstKept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.allLiveEntry' does not depend on any axioms
+'SharpRatio.Network.firstCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.firstSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Second.lean
+'SharpRatio.Network.secondCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sums.lean
+'SharpRatio.Network.secondSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.exitCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Assembly.lean
+'SharpRatio.singletonNear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.directedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.liveBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Completion.lean
+'SharpRatio.Avoid.noPerfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Avoid.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Incidence.lean
+'SharpRatio.Incidence.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Incidence.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Incidence.exactTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Incidence.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Factors.lean
+'SharpRatio.Hall.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CountFactors.lean
+'SharpRatio.Hall.countFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Regions.lean
+'SharpRatio.Hall.nmono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Hall.contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Hall.neighbor_submod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Hall.regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Repair.lean
+'SharpRatio.Hall.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Links.lean
+'SharpRatio.Hall.links' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LinkGrid.lean
+'SharpRatio.linkGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Avoidance.lean
+'SharpRatio.singletonAlmost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Contraction.lean
+'SharpRatio.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Balance.lean
+'SharpRatio.contractBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExitBudget.lean
+'SharpRatio.Network.exitOnto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.restrictedBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Restricted.lean
+'SharpRatio.Network.firstExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.visitExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.visitBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cost.lean
+'SharpRatio.Merging.entrySum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Merging.coverCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Parts.lean
+'SharpRatio.Network.firstParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.secondParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.liveParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ApplyCost.lean
+'SharpRatio.Network.restrictedCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutLift.lean
+'SharpRatio.CutLift.familyExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.CutLift.boundary_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.CutLift.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwoPartitions.lean
+'SharpRatio.Network.twoPartitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GraphCover.lean
+'SharpRatio.lowDeficitCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 34 files and 93 axiom reports.
