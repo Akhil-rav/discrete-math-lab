@@ -110,8 +110,8 @@ The directed graph retains loops. For any singleton matching of size n−1
 under avoidance, no palette reaches the sink and every perfect matching
 supports a walk there. The proof uses a deficient Hall set to obstruct a
 palette walk and counts reachable endpoints for the converse. This ambient
-network uses only endpoints and colors. The restricted network, exit
-labels and representative choices for Lemma 4 still need to be constructed.
+network uses only endpoints and colors. The restricted network and exit
+labels use restrictR and chooseRepresentatives in Charging.lean.
 
 [First.lean](First.lean) and [Second.lean](Second.lean) classify internal
 entries into the proposed shores. [Sums.lean](Sums.lean) counts these
@@ -161,3 +161,9 @@ of both partitions as inputs to the directed covering theorem.
 
 The finite Python searches in [the stress audit](../../results/ratio_stress.md)
 are separate checks. No search output is assumed by the Lean proofs.
+
+## From the restricted graph to cover costs
+
+[Balance.lean](Balance.lean) proves that a shore containing the free source and excluding the sink has exactly k more outgoing than incoming arcs. [ExitBudget.lean](ExitBudget.lean) counts individual exit copies and bounds their number plus the deleted internal arcs by the coloring deficit. [Restricted.lean](Restricted.lean) follows a walk to its first exit and locates that exit tail in each proposed system of shores.
+
+[Cost.lean](Cost.lean) proves the cost inequality for a partition satisfying the hypotheses of the directed cover lemma. Each external entry can enter at most one part. To apply this bound to the original graph, the two specific families still need their ambient partitions, cardinalities and internal entry sums identified, and the resulting directed cuts need to be realized as shore boundaries of the bipartite graph.

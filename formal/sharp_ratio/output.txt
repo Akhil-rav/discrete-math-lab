@@ -100,4 +100,16 @@ Checking Avoidance.lean
 'SharpRatio.singletonAlmost' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Contraction.lean
 'SharpRatio.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked 25 files and 76 axiom reports.
+Checking Balance.lean
+'SharpRatio.contractBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExitBudget.lean
+'SharpRatio.Network.exitOnto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.restrictedBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Restricted.lean
+'SharpRatio.Network.firstExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.visitExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Network.visitBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cost.lean
+'SharpRatio.Merging.entrySum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpRatio.Merging.coverCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 29 files and 84 axiom reports.
